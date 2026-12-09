@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Official Sp4rk Robotics merchandise. Choose your items and send your order by email.">
+<title>Merch | Sp4rk Robotics #37015</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --orange: #ff6a00;
+    --background: #090909;
+    --surface: #111111;
+    --text: #ffffff;
+    --muted: #999999;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(9, 9, 9, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #bdbdbd;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--orange);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 80vh;
+    padding: 180px 8% 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 45%, rgba(255,106,0,0.16), transparent 32%),
+        linear-gradient(120deg, #080808, #101010);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "37015";
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(100px, 20vw, 280px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.07);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(48px, 9vw, 105px);
+    line-height: 1.08;
+    max-width: 1000px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.8;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.button {
+    display: inline-block;
+    padding: 16px 27px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.button-primary {
+    background: var(--orange);
+    color: white;
+}
+
+.button-primary:hover {
+    background: white;
+    color: black;
+}
+
+.button-secondary {
+    border: 1px solid #444;
+}
+
+.button-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-label {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 700px;
+    line-height: 1.8;
+    margin-bottom: 55px;
+}
+
+footer {
+    padding: 45px 8%;
+    border-top: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.footer-logo span {
+    color: var(--orange);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a:hover {
+    color: var(--orange);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 5px;
+}
+
+/* ---------- page specific ---------- */
+
+.products { background: var(--background); }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.product { background: #151515; border: 1px solid #292929; transition: 0.3s; display: flex; flex-direction: column; }
+.product:hover { border-color: var(--orange); transform: translateY(-5px); }
+.product-visual { height: 240px; background: radial-gradient(circle, rgba(255,106,0,0.2), transparent 60%), #111; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #292929; }
+.product-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.product-visual span { font-family: 'Orbitron', sans-serif; font-size: 40px; font-weight: 800; color: var(--orange); text-shadow: 0 0 35px rgba(255,106,0,0.3); }
+.product-body { padding: 26px 28px 30px; display: flex; flex-direction: column; flex: 1; }
+.product-body h3 { font-family: 'Orbitron', sans-serif; font-size: 16px; margin-bottom: 10px; }
+.product-body p { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 20px; flex: 1; }
+.price { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 800; color: var(--orange); margin-bottom: 18px; }
+.product-actions { display: flex; gap: 10px; }
+.product-actions select { flex: 0 0 90px; }
+.product-actions .button { flex: 1; text-align: center; padding: 14px 10px; }
+select, input, textarea { background: #101010; border: 1px solid #292929; color: var(--text); font-family: inherit; font-size: 13px; padding: 13px 14px; width: 100%; }
+select:focus, input:focus, textarea:focus { outline: none; border-color: var(--orange); }
+button.button { border: 0; cursor: pointer; font-family: inherit; }
+.order { background: #101010; }
+.order-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; }
+.cart { background: #151515; border: 1px solid #292929; padding: 30px; }
+.cart-empty { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.cart-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 14px 0; border-bottom: 1px solid #292929; font-size: 14px; }
+.cart-row small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.cart-row button { background: none; border: 1px solid #444; color: #bbb; width: 30px; height: 30px; cursor: pointer; transition: 0.3s; flex-shrink: 0; }
+.cart-row button:hover { border-color: var(--orange); color: var(--orange); }
+.cart-total { display: flex; justify-content: space-between; margin-top: 22px; font-family: 'Orbitron', sans-serif; font-size: 18px; }
+.cart-total span:last-child { color: var(--orange); }
+.order-form { display: grid; gap: 14px; }
+.order-form label { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+.order-form p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+.order-form #orderStatus { color: var(--orange); min-height: 1.8em; }
+.order-form .button { margin-top: 6px; }
+.order-form .button[disabled] { opacity: 0.4; cursor: not-allowed; }
+@media (max-width: 1000px) { .product-grid { grid-template-columns: repeat(2, 1fr); } .order-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .product-grid { grid-template-columns: 1fr; } .cart { padding: 22px; } }
+
+
+@media (max-width: 1000px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #090909;
+        padding: 25px 8%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-bottom: 1px solid #222;
+    }
+
+    .nav-links.show,
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+}
+
+
+/* ---------- hero artwork ---------- */
+.hero::after { content: none; }
+.hero .hero-art { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); width: min(38vw, 480px); aspect-ratio: 1; color: var(--orange); opacity: 0.7; z-index: 0; pointer-events: none; }
+.hero-art svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 18px rgba(255,106,0,0.25)); }
+@media (max-width: 760px) { .hero .hero-art { right: -12%; width: 75vw; opacity: 0.16; } }
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="sp4rk.html" class="footer-logo">SP<span>4</span>RK ROBOTICS</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="sp4rk.html">HOME</a></li>
+            <li><a href="aboutsp4rk.html">ABOUT US</a></li>
+            <li><a href="teamftc.html">THE TEAM</a></li>
+            <li><a href="robotftc.html">OUR ROBOT</a></li>
+            <li><a href="journeyftc.html">OUR JOURNEY</a></li>
+            <li><a href="sponsorsftc.html">SPONSORS</a></li>
+            <li><a href="merchftc.html" class="active">MERCH</a></li>
+            <li><a href="contactftc.html">CONTACT</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="tag">FIRST TECH CHALLENGE · TEAM #37015</div>
+        <h1>WEAR THE<br><span>SPARK.</span></h1>
+        <p>
+            Official Sp4rk Robotics merchandise.
+            Every order helps us build, test and compete.
+        </p>
+        <div class="hero-buttons">
+            <a href="#products" class="button button-primary">SEE THE MERCH</a>
+            <a href="#order" class="button button-secondary">YOUR ORDER</a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M135 60 L60 100 L20 170 L80 205 L115 170 L115 340 L285 340 L285 170 L320 205 L380 170 L340 100 L265 60 Q200 115 135 60 Z"/><path d="M135 60 Q200 115 265 60" opacity=".6"/><text x="200" y="245" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="800" font-size="40" fill="currentColor" stroke="none">37015</text><line x1="150" y1="268" x2="250" y2="268" opacity=".6"/></svg></div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="section-label">TEAM COLLECTION</div>
+        <h2 class="section-title">OUR MERCH.</h2>
+        <p class="section-description">
+            Pick your size, add the items to your order and send it to us by email.
+            We will reply to confirm availability and payment.
+        </p>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="order" id="order">
+        <div class="section-label">YOUR ORDER</div>
+        <h2 class="section-title">READY TO ORDER?</h2>
+        <p class="section-description">
+            Review your items, add your name and send the request.
+            Your email app will open with the order already written.
+        </p>
+        <div class="order-grid">
+            <div class="cart" id="cart"></div>
+            <div class="order-form">
+                <label for="custName">YOUR NAME</label>
+                <input id="custName" type="text" placeholder="Name and surname" autocomplete="name">
+                <label for="custEmail">YOUR EMAIL</label>
+                <input id="custEmail" type="email" placeholder="name@example.com" autocomplete="email">
+                <label for="custNotes">NOTES (OPTIONAL)</label>
+                <textarea id="custNotes" rows="3" placeholder="Delivery, questions..."></textarea>
+                <button class="button button-primary" id="sendOrder" disabled>SEND ORDER</button>
+                <p id="orderStatus" role="status"></p>
+                <p>No payment is made on this page. We confirm every order by email.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <a href="sp4rk.html" class="footer-logo">SP<span>4</span>RK ROBOTICS</a>
+    <p>FIRST TECH CHALLENGE · TEAM #37015</p>
+    <p><a href="https://www.instagram.com/sp4rk_robotics/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a></p>
+    <p>© 2026 SP4RK ROBOTICS</p>
+</footer>
+
+<script>
+/* ===== EDIT YOUR PRODUCTS HERE (prices are examples) ===== */
+const EMAIL = "sp4rkrobotics@gmail.com";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;   // see activation note
+const PRODUCTS = [
+    { id: "tee",     name: "TEAM T-SHIRT", price: 20, sizes: ["XS","S","M","L","XL"], img: "assets/images/merch-tshirt.png", desc: "Cotton t-shirt with the Sp4rk Robotics logo." },
+    { id: "hoodie",  name: "TEAM HOODIE",  price: 40, sizes: ["XS","S","M","L","XL"], img: "assets/images/merch-hoodie.png", desc: "Warm hoodie with the team number 37015." },
+    { id: "cap",     name: "TEAM CAP",     price: 15, sizes: [],                      img: "assets/images/merch-cap.png",    desc: "Adjustable cap with the orange spark." }
+];
+/* ========================================================= */
+
+const euro = n => "€" + n.toFixed(2).replace(".00", "");
+let cart = [];
+
+const grid = document.getElementById("productGrid");
+PRODUCTS.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const visual = document.createElement("div");
+    visual.className = "product-visual";
+    const showPlaceholder = () => { visual.innerHTML = ""; const s = document.createElement("span"); s.textContent = "SP4RK"; visual.appendChild(s); };
+    if (p.img) {
+        const img = document.createElement("img");
+        img.src = p.img; img.alt = p.name; img.loading = "lazy";
+        img.onerror = showPlaceholder;
+        visual.appendChild(img);
+    } else showPlaceholder();
+
+    const body = document.createElement("div");
+    body.className = "product-body";
+    const h3 = document.createElement("h3"); h3.textContent = p.name;
+    const d = document.createElement("p"); d.textContent = p.desc;
+    const price = document.createElement("div"); price.className = "price"; price.textContent = euro(p.price);
+    const actions = document.createElement("div"); actions.className = "product-actions";
+
+    let select = null;
+    if (p.sizes.length) {
+        select = document.createElement("select");
+        select.setAttribute("aria-label", "Size for " + p.name);
+        p.sizes.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; select.appendChild(o); });
+        actions.appendChild(select);
+    }
+    const add = document.createElement("button");
+    add.className = "button button-primary"; add.textContent = "ADD";
+    add.addEventListener("click", () => {
+        const size = select ? select.value : "";
+        const found = cart.find(i => i.id === p.id && i.size === size);
+        if (found) found.qty++; else cart.push({ id: p.id, size, qty: 1 });
+        renderCart();
+    });
+    actions.appendChild(add);
+
+    body.append(h3, d, price, actions);
+    card.append(visual, body);
+    grid.appendChild(card);
+});
+
+const cartEl = document.getElementById("cart");
+const sendBtn = document.getElementById("sendOrder");
+
+function total() { return cart.reduce((t, i) => t + PRODUCTS.find(p => p.id === i.id).price * i.qty, 0); }
+
+function renderCart() {
+    cartEl.innerHTML = "";
+    sendBtn.disabled = cart.length === 0;
+    if (!cart.length) {
+        const e = document.createElement("p"); e.className = "cart-empty";
+        e.textContent = "Your order is empty. Add something from the collection above.";
+        cartEl.appendChild(e); return;
+    }
+    cart.forEach((item, idx) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        const row = document.createElement("div"); row.className = "cart-row";
+        const info = document.createElement("div");
+        info.textContent = item.qty + " × " + p.name;
+        const sm = document.createElement("small");
+        sm.textContent = (item.size ? "Size " + item.size + " · " : "") + euro(p.price * item.qty);
+        info.appendChild(sm);
+        const rm = document.createElement("button");
+        rm.textContent = "✕"; rm.setAttribute("aria-label", "Remove " + p.name);
+        rm.addEventListener("click", () => { item.qty > 1 ? item.qty-- : cart.splice(idx, 1); renderCart(); });
+        row.append(info, rm);
+        cartEl.appendChild(row);
+    });
+    const t = document.createElement("div"); t.className = "cart-total";
+    const a = document.createElement("span"); a.textContent = "TOTAL";
+    const b = document.createElement("span"); b.textContent = euro(total());
+    t.append(a, b); cartEl.appendChild(t);
+}
+
+const statusEl = document.getElementById("orderStatus");
+
+function orderText() {
+    const name = document.getElementById("custName").value.trim();
+    const notes = document.getElementById("custNotes").value.trim();
+    const lines = cart.map(i => {
+        const p = PRODUCTS.find(x => x.id === i.id);
+        return "- " + i.qty + " x " + p.name + (i.size ? " (size " + i.size + ")" : "") + " = " + euro(p.price * i.qty);
+    });
+    return "Order from " + (name || "[no name]") + "\n\n" + lines.join("\n") +
+        "\n\nTotal: " + euro(total()) + (notes ? "\n\nNotes: " + notes : "");
+}
+
+sendBtn.addEventListener("click", async () => {
+    const name = document.getElementById("custName").value.trim();
+    const email = document.getElementById("custEmail").value.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+        statusEl.textContent = "Please enter your name and a valid email so we can reply.";
+        return;
+    }
+    sendBtn.disabled = true;
+    statusEl.textContent = "Sending your order...";
+    try {
+        const res = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+                _subject: "Merch order - Sp4rk Robotics #37015",
+                _template: "box",
+                name: name,
+                email: email,
+                order: orderText()
+            })
+        });
+        const data = await res.json();
+        if (!res.ok || data.success === "false" || data.success === false) throw new Error("send failed");
+        cart = [];
+        renderCart();
+        statusEl.textContent = "Order sent! We will reply to " + email + " to confirm.";
+    } catch (err) {
+        sendBtn.disabled = cart.length === 0;
+        statusEl.textContent = "Could not send automatically. Opening your email app instead.";
+        location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Merch order - Sp4rk Robotics #37015") +
+            "&body=" + encodeURIComponent(orderText() + "\n\nEmail: " + email);
+    }
+});
+
+renderCart();
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+    document.getElementById("navLinks").classList.toggle("show");
+});
+document.querySelectorAll(".nav-links a").forEach(l => l.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+}));
+</script>
+
+</body>
+</html>

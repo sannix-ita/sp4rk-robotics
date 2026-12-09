@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Follow the story of Sp4rk Robotics: the challenges, milestones and moments that shaped our FIRST Tech Challenge season.">
+<title>Our Journey | Sp4rk Robotics #37015</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --orange: #ff6a00;
+    --background: #090909;
+    --surface: #111111;
+    --text: #ffffff;
+    --muted: #999999;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(9, 9, 9, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #bdbdbd;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--orange);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 80vh;
+    padding: 180px 8% 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 45%, rgba(255,106,0,0.16), transparent 32%),
+        linear-gradient(120deg, #080808, #101010);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "37015";
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(100px, 20vw, 280px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.07);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(48px, 9vw, 105px);
+    line-height: 1.08;
+    max-width: 1000px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.8;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.button {
+    display: inline-block;
+    padding: 16px 27px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.button-primary {
+    background: var(--orange);
+    color: white;
+}
+
+.button-primary:hover {
+    background: white;
+    color: black;
+}
+
+.button-secondary {
+    border: 1px solid #444;
+}
+
+.button-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-label {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 700px;
+    line-height: 1.8;
+    margin-bottom: 55px;
+}
+
+footer {
+    padding: 45px 8%;
+    border-top: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.footer-logo span {
+    color: var(--orange);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a:hover {
+    color: var(--orange);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 5px;
+}
+
+/* ---------- page specific ---------- */
+
+.section-title span {
+    color: var(--orange);}
+
+.story { background: #101010; }
+
+.story-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;}
+
+.story-text h3 { font-family: 'Orbitron', sans-serif; font-size: 26px; line-height: 1.5; margin-bottom: 22px; }
+
+.story-text h3 span {
+    color: var(--orange);}
+
+.story-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 18px;}
+
+.story-visual { min-height: 340px; background: radial-gradient(circle, rgba(255,106,0,0.2), transparent 60%), #151515; border: 1px solid #292929; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; }
+
+.story-visual span { font-family: 'Orbitron', sans-serif; font-size: clamp(55px, 8vw, 100px); font-weight: 800; color: var(--orange); text-shadow: 0 0 35px rgba(255,106,0,0.3); }
+
+.timeline-section {
+    background: var(--background);}
+
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--orange), #333);}
+
+.timeline-item {
+    position: relative;
+    padding-left: 65px;
+    margin-bottom: 45px;}
+
+.timeline-item:last-child {
+    margin-bottom: 0;}
+
+.timeline-dot {
+    position: absolute;
+    left: 9px;
+    top: 25px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--orange);
+    border: 4px solid #21150e;
+    box-shadow: 0 0 15px rgba(255,106,0,0.4);
+    z-index: 2;}
+
+.timeline-card { background: var(--surface); border: 1px solid #292929; padding: 20px; display: grid; grid-template-columns: 220px 1fr; gap: 25px; align-items: center; transition: 0.3s; }
+
+.timeline-card:hover { border-color: var(--orange); transform: translateX(5px); }
+
+.timeline-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 1px solid #292929;
+    display: block;}
+
+.timeline-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;}
+
+.timeline-number {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    display: block;}
+
+.timeline-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    margin-bottom: 15px;}
+
+.timeline-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;}
+
+.gallery { background: #101010; }
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;}
+
+.gallery-item {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background: #151515;
+    border: 1px solid #292929;}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;}
+
+.gallery-item:hover img {
+    transform: scale(1.06);}
+
+.gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    pointer-events: none;}
+
+.gallery-item span {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    z-index: 1;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;}
+
+.motto { text-align: center; background: var(--background); }
+
+.motto h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 6vw, 60px);
+    line-height: 1.3;
+    max-width: 900px;
+    margin: auto;}
+
+.motto h2 span {
+    color: var(--orange);}
+
+.motto p {
+    color: var(--muted);
+    margin-top: 25px;
+    letter-spacing: 3px;
+    font-size: 11px;}
+
+.cta { text-align: center; background: #101010; }
+
+.cta h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(28px, 5vw, 52px); line-height: 1.3; margin-bottom: 25px; }
+
+.cta h2 span {
+    color: var(--orange);}
+
+.cta p { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 850px; margin: 0 auto 35px; }
+
+.cta a { display: inline-block; padding: 16px 28px; background: var(--orange); color: white; font-size: 11px; font-weight: 800; letter-spacing: 2px; transition: 0.3s; }
+
+.cta a:hover { background: white; color: black; }
+
+.timeline-section,
+.gallery {
+    scroll-margin-top: 100px;}
+
+@media (max-width: 1000px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #090909;
+        padding: 25px 8%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-bottom: 1px solid #222;
+    }
+
+    .nav-links.show,
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1100px) {
+    .story-content { gap: 40px; }
+    .timeline-card { grid-template-columns: 190px 1fr; }
+}
+
+@media (max-width: 900px) {
+    .story-content { grid-template-columns: 1fr; }
+    .story-visual { min-height: 300px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+    .timeline-card { grid-template-columns: 1fr; gap: 18px; }
+    .timeline-image { height: 220px; }
+    .timeline-item { padding-left: 55px; }
+    .timeline::before { left: 13px; }
+    .timeline-dot { left: 4px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item { height: 250px; }
+    .timeline-item { padding-left: 45px; }
+    .timeline-card { padding: 14px; }
+    .timeline-card h3 { font-size: 18px; }
+    .motto p { line-height: 1.8; }
+}
+
+/* ---------- hero artwork ---------- */
+.hero::after { content: none; }
+.hero .hero-art { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); width: min(38vw, 480px); aspect-ratio: 1; color: var(--orange); opacity: 0.7; z-index: 0; pointer-events: none; }
+.hero-art svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 18px rgba(255,106,0,0.25)); }
+@media (max-width: 760px) { .hero .hero-art { right: -12%; width: 75vw; opacity: 0.16; } }
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+    <a href="sp4rk.html" class="footer-logo">SP<span>4</span>RK ROBOTICS</a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+    >☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="sp4rk.html">HOME</a></li>
+        <li><a href="aboutsp4rk.html">ABOUT US</a></li>
+        <li><a href="teamftc.html">THE TEAM</a></li>
+        <li><a href="robotftc.html">OUR ROBOT</a></li>
+        <li><a href="journeyftc.html" class="active">OUR JOURNEY</a></li>
+        <li><a href="sponsorsftc.html">SPONSORS</a></li>
+        <li><a href="merchftc.html">MERCH</a></li>
+        <li><a href="contactftc.html">CONTACT</a></li>
+    </ul>
+</nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="tag">FIRST TECH CHALLENGE · TEAM #37015</div>
+
+        <h1>OUR<br><span>JOURNEY.</span></h1>
+
+        <p>
+            Every challenge is a new opportunity.
+            Every mistake is a lesson.
+            Every step brings us closer to our goals.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#timeline" class="button button-primary">EXPLORE OUR STORY</a>
+            <a href="#gallery" class="button button-secondary">OUR MOMENTS</a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 330 C 90 330 80 250 140 250 S 200 290 240 220 S 300 120 370 90" stroke-dasharray="2 10" stroke-width="2.4"/><circle cx="30" cy="330" r="9" fill="#090909"/><line x1="30" y1="321" x2="30" y2="290"/><circle cx="140" cy="250" r="9" fill="#090909"/><line x1="140" y1="241" x2="140" y2="204"/><circle cx="240" cy="220" r="9" fill="#090909"/><line x1="240" y1="211" x2="240" y2="168"/><circle cx="320" cy="128" r="9" fill="#090909"/><line x1="320" y1="119" x2="320" y2="70"/><circle cx="370" cy="90" r="14" fill="#090909"/><line x1="370" y1="81" x2="370" y2="26"/><circle cx="370" cy="90" r="6" fill="currentColor" stroke="none"/><path d="M370 36 L 392 46 L 370 56" fill="currentColor" stroke="none"/></svg></div>
+    </section>
+
+    <section class="story">
+        <div class="reveal">
+            <div class="section-label">WHERE IT ALL BEGAN</div>
+            <h2 class="section-title">A SPARK BECOMES A JOURNEY.</h2>
+        </div>
+
+        <div class="story-content">
+            <div class="story-text reveal">
+                <h3>IT STARTS WITH <span>AN IDEA.</span></h3>
+
+                <p>
+                    Every great journey begins somewhere.
+                    Ours started with a shared curiosity and the desire
+                    to turn ideas into something real.
+                </p>
+
+                <p>
+                    Sp4rk Robotics was born from the passion for
+                    technology, engineering and teamwork.
+                    We chose to challenge ourselves, learn new skills
+                    and discover what we could achieve together.
+                </p>
+
+                <p>
+                    We are still writing our story.
+                    Every experience becomes part of who we are
+                    and what we want to become.
+                </p>
+            </div>
+
+            <div class="story-visual reveal">
+                <span>SP4RK</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section" id="timeline">
+        <div class="reveal">
+            <div class="section-label">THE ROAD SO FAR</div>
+            <h2 class="section-title">OUR TIMELINE.</h2>
+            <p class="section-description">
+                A journey made of ideas, hard work, challenges
+                and new experiences.
+            </p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+                    <img src="assets/images/foto2.png" alt="The beginning of Sp4rk Robotics" class="timeline-image">
+
+                    <div class="timeline-content">
+                        <span class="timeline-number">CHAPTER 01</span>
+                        <h3>THE BEGINNING</h3>
+                        <p>
+                            The first ideas, the first conversations
+                            and the decision to start building something together.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+                    <img src="assets/images/foto3.png" alt="Building the Sp4rk Robotics team" class="timeline-image">
+
+                    <div class="timeline-content">
+                        <span class="timeline-number">CHAPTER 02</span>
+                        <h3>BUILDING THE TEAM</h3>
+                        <p>
+                            We started defining our roles, sharing responsibilities
+                            and developing the skills needed to work as one team.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+                    <img src="assets/images/foto4.png" alt="Working on our first robot" class="timeline-image">
+
+                    <div class="timeline-content">
+                        <span class="timeline-number">CHAPTER 03</span>
+                        <h3>OUR FIRST ROBOT</h3>
+                        <p>
+                            From mechanical design to programming,
+                            we began transforming our ideas into a real robot.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+                    <img src="assets/images/foto5.png" alt="Learning and improving together" class="timeline-image">
+
+                    <div class="timeline-content">
+                        <span class="timeline-number">CHAPTER 04</span>
+                        <h3>LEARNING & IMPROVING</h3>
+                        <p>
+                            Testing, solving problems and learning from mistakes
+                            became part of our everyday work.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+                    <img src="assets/images/logo.png" alt="The journey of Sp4rk Robotics continues" class="timeline-image">
+
+                    <div class="timeline-content">
+                        <span class="timeline-number">CHAPTER 05</span>
+                        <h3>THE JOURNEY CONTINUES</h3>
+                        <p>
+                            New challenges are waiting for us.
+                            We keep learning, building and moving forward together.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="reveal">
+            <div class="section-label">MEMORIES & EXPERIENCES</div>
+            <h2 class="section-title">OUR MOMENTS.</h2>
+            <p class="section-description">
+                Behind every project there are people,
+                experiences and memories worth sharing.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item reveal">
+                <img src="assets/images/bdf1.png" alt="Sp4rk Robotics building the field" loading="lazy">
+                <span>BUILDING THE FIELD</span>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="assets/images/sp1.png" alt="Sp4rk Robotics searching for sponsors" loading="lazy">
+                <span>SEARCHING SPONSOR</span>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="assets/images/fototeam2.png" alt="Team discussing the program" loading="lazy">
+                <span>DISCUSSING THE PROGRAM</span>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="assets/images/fototeam1.png" alt="Sp4rk Robotics team moments" loading="lazy">
+                <span>TEAM MOMENTS</span>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="assets/images/fotolavoro1.png" alt="Building the robot prototype" loading="lazy">
+                <span>BUILDING THE PROTOTYPE</span>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="assets/images/cad1.png" alt="Working on the robot CAD design" loading="lazy">
+                <span>WORKING ON THE CAD</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="motto">
+        <div class="reveal">
+            <div class="section-label">OUR PHILOSOPHY</div>
+            <h2>ALL YOU NEED IS <span>A SPARK.</span></h2>
+            <p>ONE TEAM. ONE JOURNEY. ENDLESS POSSIBILITIES.</p>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="reveal">
+            <div class="section-label">FOLLOW OUR PROGRESS</div>
+            <h2>THIS IS ONLY <span>THE BEGINNING.</span></h2>
+            <p>
+                Stay connected and follow every step
+                of our journey.
+            </p>
+
+            <a href="https://www.instagram.com/sp4rk_robotics/" target="_blank" rel="noopener noreferrer">
+                FOLLOW OUR INSTAGRAM
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <a href="sp4rk.html" class="footer-logo">SP<span>4</span>RK ROBOTICS</a>
+    <p>FIRST TECH CHALLENGE · TEAM #37015</p>
+
+    <p>
+        <a href="https://www.instagram.com/sp4rk_robotics/" target="_blank" rel="noopener noreferrer">
+            INSTAGRAM
+        </a>
+    </p>
+
+    <p>© 2026 SP4RK ROBOTICS</p>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+function closeMenu() {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+}
+
+menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+    );
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        closeMenu();
+    }
+});
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll('.reveal');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach(element => {
+        element.classList.add('visible');
+    });
+} else {
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+}
+</script>
+
+</body>
+</html>

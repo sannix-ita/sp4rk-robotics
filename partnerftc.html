@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Support young talent in robotics. Discover how your company can sponsor or partner with Sp4rk Robotics #37015.">
+<title>Become a Partner | Sp4rk Robotics #37015</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --orange: #ff6a00;
+    --background: #090909;
+    --surface: #111111;
+    --text: #ffffff;
+    --muted: #999999;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(9, 9, 9, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #bdbdbd;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--orange);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 80vh;
+    padding: 180px 8% 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 45%, rgba(255,106,0,0.16), transparent 32%),
+        linear-gradient(120deg, #080808, #101010);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "37015";
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(100px, 20vw, 280px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.07);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(48px, 9vw, 105px);
+    line-height: 1.08;
+    max-width: 1000px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.8;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.button {
+    display: inline-block;
+    padding: 16px 27px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.button-primary {
+    background: var(--orange);
+    color: white;
+}
+
+.button-primary:hover {
+    background: white;
+    color: black;
+}
+
+.button-secondary {
+    border: 1px solid #444;
+}
+
+.button-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-label {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 700px;
+    line-height: 1.8;
+    margin-bottom: 55px;
+}
+
+footer {
+    padding: 45px 8%;
+    border-top: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.footer-logo span {
+    color: var(--orange);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a:hover {
+    color: var(--orange);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 5px;
+}
+
+/* ---------- page specific ---------- */
+
+.logo span,
+.hero h1 span,
+.section-label,
+.benefit-number {
+    color: var(--orange);}
+
+.contact-section {
+    background: #101010;}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;}
+
+.contact-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 20px;}
+
+.email-card { padding: 40px; background: #151515; border: 1px solid #292929; transition: 0.3s; }
+
+.email-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    margin-bottom: 18px;}
+
+.email-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;}
+
+.email-address {
+    color: var(--orange);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: 0.3s;}
+
+.back-link:hover {
+    color: var(--orange);}
+
+/* benefit cards: same as sponsorsftc.html */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.benefit-card {
+    padding: 35px 28px;
+    background: #151515;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+
+.benefit-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-5px);
+}
+
+.benefit-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--orange);
+    margin-bottom: 25px;
+}
+
+.benefit-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.benefit-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.email-card .button {
+    margin-top: 25px;
+}
+
+@media (max-width: 1000px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #090909;
+        padding: 25px 8%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-bottom: 1px solid #222;
+    }
+
+    .nav-links.show,
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 760px) {
+    .contact-content { grid-template-columns: 1fr; gap: 35px; }
+}
+
+@media (max-width: 500px) {
+    .email-card { padding: 28px; }
+}
+
+@media (max-width: 760px) {
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------- hero artwork ---------- */
+.hero::after { content: none; }
+.hero .hero-art { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); width: min(38vw, 480px); aspect-ratio: 1; color: var(--orange); opacity: 0.7; z-index: 0; pointer-events: none; }
+.hero-art svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 18px rgba(255,106,0,0.25)); }
+@media (max-width: 760px) { .hero .hero-art { right: -12%; width: 75vw; opacity: 0.16; } }
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+         <a href="sp4rk.html" class="footer-logo">SP<span>4</span>RK ROBOTICS</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="sp4rk.html">HOME</a></li>
+            <li><a href="aboutsp4rk.html">ABOUT US</a></li>
+            <li><a href="teamftc.html">THE TEAM</a></li>
+            <li><a href="robotftc.html">OUR ROBOT</a></li>
+            <li><a href="journeyftc.html">OUR JOURNEY</a></li>
+            <li><a href="sponsorsftc.html">SPONSORS</a></li>
+            <li><a href="merchftc.html">MERCH</a></li>
+            <li><a href="contactftc.html" class="active">CONTACT</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="tag">SP4RK ROBOTICS · TEAM #37015</div>
+        <h1>LET'S BUILD<br><span>THE FUTURE.</span></h1>
+        <p>
+            We believe that innovation grows through collaboration.
+            By supporting Sp4rk Robotics, your company can help
+            young people develop skills, explore technology
+            and turn ideas into reality.
+        </p>
+        <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="50" y="270" width="42" height="60" fill="none" fill-opacity=".85"/><rect x="112" y="230" width="42" height="100" fill="none" fill-opacity=".85"/><rect x="174" y="180" width="42" height="150" fill="none" fill-opacity=".85"/><rect x="236" y="120" width="42" height="210" fill="none" fill-opacity=".85"/><rect x="298" y="50" width="42" height="280" fill="currentColor" fill-opacity=".85"/><path d="M40 250 L130 190 L200 215 L330 90"/><path d="M300 86 L338 82 L330 122" /><line x1="30" y1="340" x2="380" y2="340"/></svg></div>
+    </section>
+
+    <section class="section">
+        <div class="section-label">WHY PARTNER WITH US</div>
+        <h2 class="section-title">INVEST IN THE NEXT GENERATION.</h2>
+        <p class="section-description">
+            A partnership with Sp4rk Robotics means supporting
+            education, creativity and young talent through robotics
+            and hands-on engineering experiences.
+        </p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-number">01</div>
+                <h3>EDUCATION</h3>
+                <p>
+                    Help students develop technical knowledge,
+                    problem-solving skills and practical experience.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-number">02</div>
+                <h3>INNOVATION</h3>
+                <p>
+                    Support a team that explores engineering,
+                    programming and creative solutions.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-number">03</div>
+                <h3>COLLABORATION</h3>
+                <p>
+                    Become part of a journey built on teamwork,
+                    commitment and shared goals.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact-section">
+        <div class="contact-content">
+            <div>
+                <div class="section-label">LET'S WORK TOGETHER</div>
+                <h2 class="section-title">BECOME A SP4RK PARTNER.</h2>
+                <p>
+                    Interested in supporting our team?
+                    We would be happy to discuss sponsorship opportunities,
+                    possible collaborations and how we can build
+                    a meaningful partnership.
+                </p>
+                <p>
+                    Get in touch with us by sending an email.
+                    Tell us about your company and how you would
+                    like to collaborate.
+                </p>
+            </div>
+
+            <div class="email-card">
+                <h3>START A PARTNERSHIP.</h3>
+                <p>
+                    Click below to open a pre-filled email addressed
+                    to our team. You can personalise the message
+                    before sending it.
+                </p>
+
+                <div class="email-address">sp4rkrobotics@gmail.com</div>
+
+                <a class="button button-primary" href="mailto:sp4rkrobotics@gmail.com?subject=Sponsorship%20Opportunity%20-%20Sp4rk%20Robotics%20%2337015&amp;body=Hello%20Sp4rk%20Robotics%20Team%2C%0D%0A%0D%0AMy%20name%20is%20%5BYour%20Name%5D%20and%20I%20am%20contacting%20you%20on%20behalf%20of%20%5BCompany%20Name%5D.%0D%0A%0D%0AWe%20are%20interested%20in%20exploring%20a%20possible%20sponsorship%20or%20partnership%20with%20Sp4rk%20Robotics%20%23%2037015.%0D%0A%0D%0AWe%20would%20like%20to%20discuss%20how%20we%20could%20support%20your%20team%20and%20contribute%20to%20your%20activities.%0D%0A%0D%0AWe%20would%20be%20happy%20to%20receive%20more%20information%20about%20your%20team%20and%20the%20available%20sponsorship%20opportunities.%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BYour%20Name%5D%0D%0A%5BCompany%20Name%5D">
+                    SEND A SPONSORSHIP EMAIL
+                </a>
+            </div>
+        </div>
+
+        <a href="contactftc.html" class="back-link">← BACK TO CONTACT</a>
+    </section>
+
+</main>
+
+<footer>
+    <a href="sp4rk.html" class="footer-logo">SP<span>4</span>RK ROBOTICS</a>
+    <p>FIRST TECH CHALLENGE · TEAM #37015</p>
+    <p><a href="https://www.instagram.com/sp4rk_robotics/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a></p>
+    <p>© 2026 SP4RK ROBOTICS</p>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+    });
+});
+</script>
+
+</body>
+</html>

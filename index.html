@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sp4rk Robotics is FIRST Tech Challenge team #37015. All you need is a spark: discover our team, our robot and our journey.">
+<title>Home | Sp4rk Robotics #37015</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --orange: #ff6a00;
+    --background: #090909;
+    --surface: #111111;
+    --text: #ffffff;
+    --muted: #999999;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(9, 9, 9, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #bdbdbd;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--orange);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 80vh;
+    padding: 180px 8% 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 45%, rgba(255,106,0,0.16), transparent 32%),
+        linear-gradient(120deg, #080808, #101010);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "37015";
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(100px, 20vw, 280px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.07);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(48px, 9vw, 105px);
+    line-height: 1.08;
+    max-width: 1000px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.8;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.button {
+    display: inline-block;
+    padding: 16px 27px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.button-primary {
+    background: var(--orange);
+    color: white;
+}
+
+.button-primary:hover {
+    background: white;
+    color: black;
+}
+
+.button-secondary {
+    border: 1px solid #444;
+}
+
+.button-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-label {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 700px;
+    line-height: 1.8;
+    margin-bottom: 55px;
+}
+
+footer {
+    padding: 45px 8%;
+    border-top: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.footer-logo span {
+    color: var(--orange);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a:hover {
+    color: var(--orange);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 5px;
+}
+
+/* ---------- page specific ---------- */
+
+.hero-scroll {
+    position: absolute;
+    bottom: 35px;
+    left: 10%;
+    z-index: 2;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 3px;}
+
+.hero-scroll span {
+    color: var(--orange);}
+
+.section-title span {
+    color: var(--orange);}
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 80px;}
+
+.about-visual {
+    height: 390px;
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    border: 1px solid #292929;
+    overflow: hidden;}
+
+.about-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;}
+
+.about-text { margin-bottom: 0; }
+
+.about-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: 0.3s;}
+
+.about-link:hover {
+    color: white;
+    transform: translateX(5px);}
+
+.robot-section { background: #101010; }
+
+.robot-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 45px; }
+
+.robot-preview { min-height: 420px; position: relative; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(255,106,0,0.17), transparent 50%), #080808; border: 1px solid #292929; overflow: hidden; }
+
+.robot-preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;}
+
+.robot-placeholder {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 30px;}
+
+.robot-placeholder strong {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 6vw, 65px);
+    color: var(--orange);
+    margin-bottom: 15px;}
+
+.robot-placeholder p {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;}
+
+.journey-section { text-align: center; background: var(--background); }
+
+.journey-section .section-description { margin-left: auto; margin-right: auto; }
+
+.journey-line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+
+.journey-card { padding: 35px 28px; background: #151515; border: 1px solid #292929; transition: 0.3s; }
+
+.journey-card:hover { border-color: var(--orange); transform: translateY(-5px); }
+
+.journey-card span {
+    color: var(--orange);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;}
+
+.journey-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    margin: 22px 0 15px;}
+
+.journey-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;}
+
+.sponsors-section { text-align: center; background: #101010; }
+
+.sponsors-section .section-description { margin-left: auto; margin-right: auto; }
+
+.sponsor-message { padding: 45px 25px; background: #151515; border: 1px solid #292929; transition: 0.3s; }
+
+.sponsor-message h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(20px, 3vw, 30px);
+    margin-bottom: 15px;}
+
+.sponsor-message h3 span {
+    color: var(--orange);}
+
+.sponsor-message p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;}
+
+.final-cta { text-align: center; background: var(--background); }
+
+.final-cta h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(28px, 5vw, 52px); line-height: 1.3; margin-bottom: 25px; }
+
+.final-cta h2 span {
+    color: var(--orange);}
+
+.final-cta p { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 850px; margin: 0 auto 35px; }
+
+.robot-header .section-description { margin-bottom: 0; }
+.final-cta { border-top: 0; }
+.hero-scroll { left: 8%; }
+
+@media (max-width: 1000px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #090909;
+        padding: 25px 8%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-bottom: 1px solid #222;
+    }
+
+    .nav-links.show,
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+    .about-section { gap: 40px; }
+    .journey-line { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+    .hero-scroll { left: 6%; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-visual { height: 300px; min-height: 300px; }
+    .robot-header { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+    .robot-preview { min-height: 300px; }
+}
+
+/* ---------- sponsor banner ---------- */
+.banner { display: flex; align-items: center; height: 40px; background: var(--orange); color: #090909; }
+.banner-link { flex: 1; min-width: 0; overflow: hidden; display: block; }
+.banner-track { display: inline-flex; white-space: nowrap; animation: bannerScroll 32s linear infinite; }
+.banner-link:hover .banner-track { animation-play-state: paused; }
+.banner-track span { padding-right: 60px; font-size: 11px; font-weight: 800; letter-spacing: 2.5px; line-height: 40px; }
+.banner-close { flex: 0 0 44px; height: 40px; background: none; border: 0; color: #090909; font-size: 16px; cursor: pointer; transition: 0.3s; }
+.banner-close:hover { background: #090909; color: var(--orange); }
+@keyframes bannerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 760px) { header.has-banner .nav-links { top: 110px; } }
+@media (prefers-reduced-motion: reduce) { .banner-track { animation: none; } }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="banner" id="sponsorBanner">
+        <a class="banner-link" href="partnerftc.html" aria-label="Become a sponsor"><div class="banner-track"><span>BECOME A SPONSOR ● HELP US BUILD THE FUTURE ● JOIN THE SPARK →</span><span>BECOME A SPONSOR ● HELP US BUILD THE FUTURE ● JOIN THE SPARK →</span><span>BECOME A SPONSOR ● HELP US BUILD THE FUTURE ● JOIN THE SPARK →</span><span>BECOME A SPONSOR ● HELP US BUILD THE FUTURE ● JOIN THE SPARK →</span><span>BECOME A SPONSOR ● HELP US BUILD THE FUTURE ● JOIN THE SPARK →</span><span>BECOME A SPONSOR ● HELP US BUILD THE FUTURE ● JOIN THE SPARK →</span></div></a>
+        <button class="banner-close" type="button" aria-label="Close banner">✕</button>
+    </div>
+    <nav class="navbar">
+    <a href="sp4rk.html" class="footer-logo">SP<span>4</span>RK ROBOTICS</a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+    >☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="sp4rk.html" class="active">HOME</a></li>
+        <li><a href="aboutsp4rk.html">ABOUT US</a></li>
+        <li><a href="teamftc.html">THE TEAM</a></li>
+        <li><a href="robotftc.html">OUR ROBOT</a></li>
+        <li><a href="journeyftc.html">OUR JOURNEY</a></li>
+        <li><a href="sponsorsftc.html">SPONSORS</a></li>
+        <li><a href="merchftc.html">MERCH</a></li>
+        <li><a href="contactftc.html">CONTACT</a></li>
+    </ul>
+</nav>
+</header>
+<script>
+(function () {
+    var header = document.querySelector("header");
+    var banner = document.getElementById("sponsorBanner");
+    try { if (sessionStorage.getItem("bannerClosed")) { banner.remove(); return; } } catch (e) {}
+    header.classList.add("has-banner");
+    banner.querySelector(".banner-close").addEventListener("click", function () {
+        banner.remove();
+        header.classList.remove("has-banner");
+        try { sessionStorage.setItem("bannerClosed", "1"); } catch (e) {}
+    });
+})();
+</script>
+
+<main>
+
+<section class="hero">
+    <div class="hero-content reveal">
+        <div class="tag">FIRST TECH CHALLENGE · TEAM #37015</div>
+
+        <h1>ALL YOU NEED<br>IS A <span>SPARK.</span></h1>
+
+        <p class="hero-description">
+            We are SP4RK ROBOTICS, a FIRST Tech Challenge team driven by
+            creativity, technology and the ambition to turn ideas into reality.
+            This is where our journey begins.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="aboutsp4rk.html" class="button button-primary">DISCOVER OUR TEAM</a>
+            <a href="robotftc.html" class="button button-secondary">EXPLORE OUR ROBOT</a>
+        </div>
+    </div>
+    <div class="hero-scroll"><span>↓</span> SCROLL TO EXPLORE</div>
+</section>
+
+<section class="about-section">
+    <div class="reveal">
+        <div class="section-label">01 / WHO WE ARE</div>
+
+        <h2 class="section-title">MORE THAN<br>JUST <span>ROBOTICS.</span></h2>
+
+        <p class="section-description about-text">
+            We are a group of young people brought together by curiosity,
+            creativity and a shared passion for technology.
+            Through the FIRST Tech Challenge, we challenge ourselves to
+            design, build and program robots while learning something
+            new every day.
+        </p>
+
+        <a href="aboutsp4rk.html" class="about-link">DISCOVER OUR STORY ↗</a>
+    </div>
+
+    <div class="about-visual reveal">
+        <img src="assets/images/logo.png" alt="Sp4rk Robotics Logo" class="about-photo">
+    </div>
+</section>
+
+<section class="robot-section">
+    <div class="robot-header reveal">
+        <div>
+            <div class="section-label">02 / ENGINEERING IN ACTION</div>
+
+            <h2 class="section-title">BUILT TO <span>CREATE.</span></h2>
+
+            <p class="section-description">
+                Ideas become designs. Designs become mechanisms.
+                And mechanisms become robots.
+            </p>
+        </div>
+
+        <a href="robotftc.html" class="about-link">MEET OUR ROBOT ↗</a>
+    </div>
+
+    <div class="robot-preview reveal">
+        <div class="robot-placeholder">
+            <strong>SP4RK #37015</strong>
+            <p>ENGINEERING · DESIGN · PROGRAMMING</p>
+        </div>
+    </div>
+</section>
+
+<section class="journey-section">
+    <div class="reveal">
+        <div class="section-label">03 / OUR JOURNEY</div>
+
+        <h2 class="section-title">EVERY STEP<br>MAKES US <span>BETTER.</span></h2>
+
+        <p class="section-description">
+            Robotics is a continuous journey of challenges, discoveries
+            and improvements. Every test, every mistake and every success
+            helps us grow as a team.
+        </p>
+    </div>
+
+    <div class="journey-line">
+        <article class="journey-card reveal">
+            <span>01 / IMAGINE</span>
+            <h3>THE IDEA</h3>
+            <p>
+                Every project begins with a question, a challenge
+                or a new possibility waiting to be explored.
+            </p>
+        </article>
+
+        <article class="journey-card reveal">
+            <span>02 / CREATE</span>
+            <h3>THE PROCESS</h3>
+            <p>
+                We design, build, program and test. We experiment,
+                solve problems and learn together.
+            </p>
+        </article>
+
+        <article class="journey-card reveal">
+            <span>03 / IMPROVE</span>
+            <h3>THE FUTURE</h3>
+            <p>
+                Every experience gives us something new.
+                We keep improving and looking ahead.
+            </p>
+        </article>
+    </div>
+
+    <a href="journeyftc.html" class="about-link">FOLLOW OUR JOURNEY ↗</a>
+</section>
+
+<section class="sponsors-section">
+    <div class="reveal">
+        <div class="section-label">04 / OUR PARTNERS</div>
+
+        <h2 class="section-title">POWERED BY<br><span>COLLABORATION.</span></h2>
+
+        <p class="section-description">
+            Great ideas grow stronger when people believe in them.
+            We are grateful for the support of everyone who helps
+            make our journey possible.
+        </p>
+    </div>
+
+    <div class="sponsor-message reveal">
+        <h3>BE PART OF OUR <span>SPARK.</span></h3>
+
+        <p>
+            Support our team, our ideas and the next generation
+            of innovation.
+        </p>
+
+        <a href="sponsorsftc.html" class="button button-primary">BE A SPONSOR</a>
+    </div>
+</section>
+
+<section class="final-cta">
+    <div class="reveal">
+        <div class="section-label">THIS IS JUST THE BEGINNING</div>
+
+        <h2>ONE TEAM.<br>ONE GOAL.<br><span>ONE SPARK.</span></h2>
+
+        <p>Follow our journey and discover what we are building.</p>
+
+        <a href="contactftc.html" class="button button-primary">GET IN TOUCH</a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <a href="sp4rk.html" class="footer-logo">SP<span>4</span>RK ROBOTICS</a>
+
+    <p>FIRST TECH CHALLENGE · TEAM #37015</p>
+
+    <p>
+        <a href="https://www.instagram.com/sp4rk_robotics/" target="_blank" rel="noopener noreferrer">
+            INSTAGRAM
+        </a>
+    </p>
+
+    <p>© 2026 SP4RK ROBOTICS</p>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+function closeMenu() {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+}
+
+menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+    );
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        closeMenu();
+    }
+});
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll('.reveal');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach(element => {
+        element.classList.add('visible');
+    });
+} else {
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+}
+</script>
+
+</body>
+</html>
