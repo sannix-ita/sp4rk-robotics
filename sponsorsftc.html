@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -384,17 +383,18 @@ section {
 
 .support {
     background: var(--background);
-    text-align: center;
 }
 
 .support-content {
-    max-width: 850px;
-    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
 }
 
 .support h2 {
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(28px, 5vw, 52px);
+    font-size: clamp(28px, 5vw, 48px);
     line-height: 1.3;
     margin-bottom: 25px;
 }
@@ -403,45 +403,53 @@ section {
     color: var(--orange);
 }
 
-.support p {
+.support-text p {
     color: var(--muted);
     line-height: 1.9;
     font-size: 14px;
-    margin-bottom: 35px;
+    margin-bottom: 20px;
 }
 
 .support-buttons {
     display: flex;
-    justify-content: center;
     gap: 15px;
     flex-wrap: wrap;
+    margin-top: 35px;
 }
 
-.support-buttons a {
-    display: inline-block;
-    padding: 16px 28px;
-    background: var(--orange);
-    color: white;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
+.email-card {
+    padding: 40px;
+    background: #151515;
+    border: 1px solid #292929;
     transition: 0.3s;
 }
 
-.support-buttons a:hover {
-    background: white;
-    color: black;
-}
-
-.support-buttons .secondary {
-    background: transparent;
-    border: 1px solid #444;
-}
-
-.support-buttons .secondary:hover {
+.email-card:hover {
     border-color: var(--orange);
+}
+
+.email-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.email-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.email-address {
     color: var(--orange);
-    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.email-card .button {
+    margin-top: 25px;
 }
 
 footer {
@@ -542,6 +550,11 @@ footer a:hover {
     .benefits-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .support-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -553,6 +566,25 @@ footer a:hover {
     .partner-card {
         min-height: 190px;
     }
+
+    .email-card {
+        padding: 28px;
+    }
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
 }
 
 /* ---------- hero artwork ---------- */
@@ -715,18 +747,42 @@ footer a:hover {
 
     <section class="support" id="support">
         <div class="support-content">
-            <div class="section-label">JOIN OUR JOURNEY</div>
-            <h2>BE PART OF <span>OUR SPARK.</span></h2>
-            <p>
-                We are always looking for companies,
-                organizations and people who believe in
-                innovation and the potential of young minds.
-                Your support can make a difference in our journey.
-            </p>
+            <div class="support-text">
+                <div class="section-label">JOIN OUR JOURNEY</div>
+                <h2>BE PART OF <span>OUR SPARK.</span></h2>
+                <p>
+                    We are always looking for companies,
+                    organizations and people who believe in
+                    innovation and the potential of young minds.
+                    Your support can make a difference in our journey.
+                </p>
+                <p>
+                    Interested in supporting our team? We would be happy
+                    to discuss sponsorship opportunities, possible
+                    collaborations and how we can build a meaningful
+                    partnership. Tell us about your company and how
+                    you would like to collaborate.
+                </p>
 
-            <div class="support-buttons">
-                <a href="contactftc.html">GET IN TOUCH</a>
-                <a href="https://www.instagram.com/sp4rk_robotics/" target="_blank" rel="noopener noreferrer" class="secondary">FOLLOW OUR JOURNEY</a>
+                <div class="support-buttons">
+                    <a href="contactftc.html" class="button button-secondary">OTHER WAYS TO CONTACT US</a>
+                    <a href="https://www.instagram.com/sp4rk_robotics/" target="_blank" rel="noopener noreferrer" class="button button-secondary">FOLLOW OUR JOURNEY</a>
+                </div>
+            </div>
+
+            <div class="email-card">
+                <h3>START A PARTNERSHIP.</h3>
+                <p>
+                    Click below to open a pre-filled email addressed
+                    to our team. You can personalise the message
+                    before sending it.
+                </p>
+
+                <div class="email-address">sp4rkrobotics@gmail.com</div>
+
+                <a class="button button-primary" href="mailto:sp4rkrobotics@gmail.com?subject=Sponsorship%20Opportunity%20-%20Sp4rk%20Robotics%20%2337015&amp;body=Hello%20Sp4rk%20Robotics%20Team%2C%0D%0A%0D%0AMy%20name%20is%20%5BYour%20Name%5D%20and%20I%20am%20contacting%20you%20on%20behalf%20of%20%5BCompany%20Name%5D.%0D%0A%0D%0AWe%20are%20interested%20in%20exploring%20a%20possible%20sponsorship%20or%20partnership%20with%20Sp4rk%20Robotics%20%23%2037015.%0D%0A%0D%0AWe%20would%20like%20to%20discuss%20how%20we%20could%20support%20your%20team%20and%20contribute%20to%20your%20activities.%0D%0A%0D%0AWe%20would%20be%20happy%20to%20receive%20more%20information%20about%20your%20team%20and%20the%20available%20sponsorship%20opportunities.%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BYour%20Name%5D%0D%0A%5BCompany%20Name%5D">
+                    SEND A SPONSORSHIP EMAIL
+                </a>
             </div>
         </div>
     </section>
@@ -741,11 +797,17 @@ footer a:hover {
 </footer>
 
 <script>
+const navLinks = document.getElementById("navLinks");
+
 document.getElementById("menuToggle").addEventListener("click", () => {
-    document.getElementById("navLinks").classList.toggle("show");
+    navLinks.classList.toggle("show");
 });
 
-const revealElements = document.querySelectorAll(".partner-card, .benefit-card, .intro-content");
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => navLinks.classList.remove("show"));
+});
+
+const revealElements = document.querySelectorAll(".partner-card, .benefit-card, .intro-content, .email-card");
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
